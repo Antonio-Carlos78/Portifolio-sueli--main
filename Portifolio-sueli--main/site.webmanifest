@@ -1,0 +1,19 @@
+{
+  "name": "Sueli Anjos · Terapeuta Emocional e Sistêmica",
+  "short_name": "Sueli Anjos",
+  "icons": [
+    {
+      "src": "Imagens/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "Imagens/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#7A6652",
+  "background_color": "#FDFAF6",
+  "display": "standalone"
+}
