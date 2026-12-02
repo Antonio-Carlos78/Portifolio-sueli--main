@@ -185,7 +185,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 60%, rgba(46, 39, 32, 0.15));
+  background: linear-gradient(to bottom, transparent 60%, rgba(20, 42, 71, 0.15));
 }
 
 .hero__photo-placeholder {
@@ -588,6 +588,145 @@
   flex-shrink: 0;
 }
 
+/* ── SESSÕES E PACOTES ───────────────*/
+.sessoes {
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-primary-pale) 100%);
+}
+
+.sessoes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.sessao-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  transition: all var(--dur-slow) var(--ease-out);
+}
+
+.sessao-card:hover {
+  border-color: var(--color-primary-light);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+}
+
+.sessao-card__icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-pale);
+  color: var(--color-primary);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  transition: all var(--dur-base);
+}
+
+.sessao-card:hover .sessao-card__icon {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.sessao-card__icon [data-lucide] { width: 24px; height: 24px; }
+
+.sessao-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.sessao-card__desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.sessao-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.sessao-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.sessao-card__list [data-lucide] {
+  width: 16px;
+  height: 16px;
+  color: var(--color-sage);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sessao-card .btn {
+  margin-top: auto;
+}
+
+/* Card em destaque */
+.sessao-card--destaque {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.sessao-card--destaque:hover {
+  border-color: var(--color-primary-dark);
+  box-shadow: var(--shadow-xl);
+}
+
+.sessao-card--destaque h3 { color: var(--color-white); }
+
+.sessao-card--destaque .sessao-card__desc,
+.sessao-card--destaque .sessao-card__list li {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sessao-card--destaque .sessao-card__icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+}
+
+.sessao-card--destaque:hover .sessao-card__icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+}
+
+.sessao-card--destaque .sessao-card__list {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+.sessao-card--destaque .sessao-card__list [data-lucide] {
+  color: var(--color-accent-light);
+}
+
+.sessao-card--destaque .btn--outline {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--color-white);
+}
+
+.sessao-card--destaque .btn--outline:hover {
+  background: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-primary);
+}
+
 /* ── DEPOIMENTOS ─────────────────────*/
 .depoimentos {
   background: var(--color-bg);
@@ -639,7 +778,7 @@
 .depoimento-card__stars {
   display: flex;
   gap: 2px;
-  color: #f59e0b;
+  color: var(--color-accent);
 }
 
 .depoimento-card__stars [data-lucide] {
@@ -698,9 +837,11 @@
 
 .contato__inner {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: 1fr;
   gap: var(--space-20);
   align-items: start;
+  max-width: 720px;
+  margin-inline: auto;
 }
 
 .contato__text {

@@ -80,7 +80,7 @@ body:has(a:hover) .cursor-follower { width: 50px; height: 50px; border-color: va
 }
 
 .navbar.scrolled {
-  background: rgba(253, 250, 246, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 1px 0 var(--color-border);
@@ -223,12 +223,12 @@ body:has(a:hover) .cursor-follower { width: 50px; height: 50px; border-color: va
 .btn--primary {
   background: var(--color-primary);
   color: var(--color-white);
-  box-shadow: 0 4px 20px rgba(122, 102, 82, 0.3);
+  box-shadow: 0 4px 20px rgba(31, 58, 95, 0.3);
 }
 
 .btn--primary:hover {
   background: var(--color-primary-dark);
-  box-shadow: 0 8px 32px rgba(122, 102, 82, 0.4);
+  box-shadow: 0 8px 32px rgba(31, 58, 95, 0.4);
   transform: translateY(-2px);
 }
 
@@ -629,7 +629,7 @@ body:has(a:hover) .cursor-follower { width: 50px; height: 50px; border-color: va
 .input-wrap select:focus,
 .input-wrap textarea:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(122, 102, 82, 0.12);
+  box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.12);
   background: var(--color-white);
 }
 

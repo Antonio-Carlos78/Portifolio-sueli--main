@@ -45,9 +45,23 @@
     gap: var(--space-12);
   }
 
+  .sessoes__grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .navbar__nav { gap: var(--space-4); }
+  .nav-link { font-size: var(--fs-xs); }
+
   .depoimento-card {
     min-width: calc(50% - var(--space-3));
   }
+}
+
+/* ── TABLET RETRATO (≤ 900px) ────────*/
+@media (max-width: 900px) {
+  .navbar__cta { display: none; }
 }
 
 /* ── MOBILE (≤ 768px) ────────────────*/
@@ -132,6 +146,9 @@
 
   /* Contato */
   .contato-form { padding: var(--space-6); }
+
+  /* Sessões e Pacotes */
+  .sessao-card { padding: var(--space-6); }
 
   /* Footer */
   .footer__inner {

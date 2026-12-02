@@ -6,31 +6,30 @@
 :root {
 
   /* ── PALETA PRINCIPAL ──────────────────
-     Troque estas cores para a identidade
-     visual do seu cliente                */
-  --color-primary:        #7A6652;   /* Terroso quente — confiança */
-  --color-primary-dark:   #5C4D3E;
-  --color-primary-light:  #D4C4B0;
-  --color-primary-pale:   #F5EFE8;   /* Fundo suave */
+     Azul marinho, verde e branco          */
+  --color-primary:        #1F3A5F;   /* Azul marinho — confiança */
+  --color-primary-dark:   #142A47;
+  --color-primary-light:  #AFC3D9;
+  --color-primary-pale:   #EDF3F9;   /* Fundo azul suave */
 
-  --color-accent:         #B9956C;   /* Dourado suave — elegância */
-  --color-accent-light:   #E8D5BC;
+  --color-accent:         #35705A;   /* Verde profundo — equilíbrio */
+  --color-accent-light:   #CFE6D9;
 
-  --color-sage:           #8FA68B;   /* Verde sálvia — calma */
-  --color-sage-light:     #D6E4D3;
+  --color-sage:           #4F8A6E;   /* Verde sálvia — calma */
+  --color-sage-light:     #DDEEE4;
 
   /* ── NEUTROS ──────────────────────────*/
-  --color-bg:             #FDFAF6;
-  --color-bg-alt:         #F5EFE8;
-  --color-bg-dark:        #2E2720;
+  --color-bg:             #FFFFFF;
+  --color-bg-alt:         #F2F7F4;
+  --color-bg-dark:        #142A47;
 
-  --color-text:           #2E2720;
-  --color-text-muted:     #7A6E65;
-  --color-text-light:     #B8AFA6;
+  --color-text:           #16283D;
+  --color-text-muted:     #5B6B7A;
+  --color-text-light:     #9BABBA;
 
   --color-white:          #FFFFFF;
-  --color-border:         rgba(122, 102, 82, 0.15);
-  --color-border-strong:  rgba(122, 102, 82, 0.3);
+  --color-border:         rgba(31, 58, 95, 0.15);
+  --color-border-strong:  rgba(31, 58, 95, 0.3);
 
   /* ── TIPOGRAFIA ──────────────────────
      Troque as fontes conforme identidade */
@@ -72,11 +71,11 @@
   --radius-full: 9999px;
 
   /* ── SOMBRAS ─────────────────────────*/
-  --shadow-sm:   0 1px 3px rgba(46, 39, 32, 0.06), 0 1px 2px rgba(46, 39, 32, 0.04);
-  --shadow-md:   0 4px 16px rgba(46, 39, 32, 0.08), 0 2px 6px rgba(46, 39, 32, 0.05);
-  --shadow-lg:   0 12px 40px rgba(46, 39, 32, 0.12), 0 4px 12px rgba(46, 39, 32, 0.06);
-  --shadow-xl:   0 24px 64px rgba(46, 39, 32, 0.16), 0 8px 24px rgba(46, 39, 32, 0.08);
-  --shadow-glow: 0 0 40px rgba(122, 102, 82, 0.2);
+  --shadow-sm:   0 1px 3px rgba(20, 42, 71, 0.06), 0 1px 2px rgba(20, 42, 71, 0.04);
+  --shadow-md:   0 4px 16px rgba(20, 42, 71, 0.08), 0 2px 6px rgba(20, 42, 71, 0.05);
+  --shadow-lg:   0 12px 40px rgba(20, 42, 71, 0.12), 0 4px 12px rgba(20, 42, 71, 0.06);
+  --shadow-xl:   0 24px 64px rgba(20, 42, 71, 0.16), 0 8px 24px rgba(20, 42, 71, 0.08);
+  --shadow-glow: 0 0 40px rgba(31, 58, 95, 0.2);
 
   /* ── TRANSIÇÕES ──────────────────────*/
   --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
