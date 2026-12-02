@@ -118,7 +118,7 @@
   /* Hero */
   .hero__title { font-size: clamp(var(--fs-2xl), 8vw, var(--fs-4xl)); }
   .hero__photo-frame { width: min(240px, 80%); }
-  .hero__photo-badge { font-size: var(--fs-xs); white-space: normal; text-align: center; }
+  .hero__photo-badge { display: none; }
 
   .hero__stats {
     gap: var(--space-5);
