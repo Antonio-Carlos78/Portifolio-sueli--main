@@ -60,6 +60,42 @@ if (cursor && cursorFollower && window.matchMedia('(pointer: fine)').matches) {
   if (cursorFollower) cursorFollower.style.display = 'none';
 }
 
+/* ── HERO PHOTO PARALLAX ─────────────*/
+const heroPhotoWrap = document.querySelector('.hero__photo-wrap');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (heroPhotoWrap && window.matchMedia('(pointer: fine)').matches && !prefersReducedMotion.matches) {
+  let heroPx = 0, heroPy = 0, heroTx = 0, heroTy = 0;
+  let heroRaf = null;
+
+  const animateHeroParallax = () => {
+    heroPx += (heroTx - heroPx) * 0.08;
+    heroPy += (heroTy - heroPy) * 0.08;
+    heroPhotoWrap.style.setProperty('--px', `${heroPx.toFixed(2)}px`);
+    heroPhotoWrap.style.setProperty('--py', `${heroPy.toFixed(2)}px`);
+
+    if (Math.abs(heroTx - heroPx) > 0.1 || Math.abs(heroTy - heroPy) > 0.1) {
+      heroRaf = requestAnimationFrame(animateHeroParallax);
+    } else {
+      heroRaf = null;
+    }
+  };
+
+  window.addEventListener('mousemove', e => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 14;
+    const y = (e.clientY / window.innerHeight - 0.5) * 14;
+    heroTx = x;
+    heroTy = y;
+    if (!heroRaf) heroRaf = requestAnimationFrame(animateHeroParallax);
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => {
+    heroTx = 0;
+    heroTy = 0;
+    if (!heroRaf) heroRaf = requestAnimationFrame(animateHeroParallax);
+  });
+}
+
 /* ── NAVBAR ──────────────────────────*/
 const navbar    = document.getElementById('navbar');
 const hamburger = document.getElementById('hamburger');

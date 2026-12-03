@@ -199,6 +199,9 @@
   }
 
   .hero__photo-frame { animation: none; }
+  .hero__photo-wrap { transform: none !important; }
+  .hero__photo-wrap::before,
+  .hero__photo-wrap::after { animation: none; }
   .sobre__tag--1, .sobre__tag--2 { animation: none; }
   .floating-btn--whatsapp::after { animation: none; }
   .scroll-indicator__line { animation: none; }

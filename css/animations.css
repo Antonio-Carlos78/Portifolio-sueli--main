@@ -56,6 +56,23 @@
   50%       { transform: translateY(-10px); }
 }
 
+/* ── HERO PHOTO AMBIENCE ─────────────*/
+@keyframes heroGlow {
+  0%, 100% {
+    opacity: 0.85;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.04;
+  }
+}
+
+@keyframes heroRingSpin {
+  from { rotate: 0deg; }
+  to   { rotate: 360deg; }
+}
+
 /* ── SOBRE TAGS FLOAT ────────────────*/
 .sobre__tag--1 {
   animation: tagFloat1 5s ease-in-out infinite;
