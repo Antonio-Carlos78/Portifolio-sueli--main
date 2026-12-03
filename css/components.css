@@ -260,6 +260,94 @@ body:has(a:hover) .cursor-follower { width: 50px; height: 50px; border-color: va
   flex-shrink: 0;
 }
 
+/* Botão de convite — CTA da seção Sobre */
+.btn--convite {
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-6);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #284a74 55%, #2f5f5a 100%);
+  background-size: 180% 180%;
+  background-position: 12% 50%;
+  color: var(--color-white);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 30px -12px rgba(20, 42, 71, 0.6);
+  transition: background-position 0.6s var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+
+.btn--convite::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.btn--convite .btn__lead {
+  width: 20px;
+  height: 20px;
+  opacity: 0.9;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.btn--convite .btn__label {
+  line-height: 1;
+}
+
+.btn--convite .btn__arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dur-base) var(--ease-out),
+              color var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+
+.btn--convite .btn__arrow svg,
+.btn--convite .btn__arrow [data-lucide] {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.btn--convite:hover {
+  background-position: 88% 50%;
+  box-shadow: 0 22px 44px -16px rgba(20, 42, 71, 0.7),
+              0 0 0 4px rgba(47, 95, 90, 0.12);
+  transform: translateY(-3px);
+}
+
+.btn--convite:hover .btn__lead {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.btn--convite:hover .btn__arrow {
+  background: var(--color-white);
+  color: var(--color-primary);
+}
+
+.btn--convite:hover .btn__arrow svg,
+.btn--convite:hover .btn__arrow [data-lucide] {
+  transform: translateX(2px);
+}
+
+.btn--convite:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn--convite:active {
+  transform: translateY(-1px);
+}
+
 /* ── TAG / BADGE ─────────────────────*/
 .tag {
   display: inline-flex;
