@@ -35,6 +35,14 @@
   margin-bottom: var(--space-4);
 }
 
+.section-label__icon {
+  width: 14px;
+  height: 14px;
+  color: var(--color-accent);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
 .section-label::before,
 .section-label::after {
   content: '';

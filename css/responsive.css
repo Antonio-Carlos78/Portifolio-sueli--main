@@ -196,6 +196,13 @@
 
   .back-to-top { bottom: var(--space-6); right: var(--space-4); }
 
+  /* Ícones decorativos */
+  .hero__deco--leaf { width: 90px; height: 90px; top: 10%; left: 2%; opacity: 0.06; }
+  .hero__deco--flower { width: 64px; height: 64px; right: 4%; bottom: 12%; }
+  .hero__deco--heart { display: none; }
+  .sobre__deco { width: 180px; height: 180px; right: -30px; }
+  .contato__deco { display: none; }
+
   .section-title { font-size: clamp(var(--fs-xl), 6vw, var(--fs-3xl)); }
 }
 
