@@ -139,8 +139,30 @@
   .abordagem__cards { flex-direction: column; }
 
   /* Depoimentos */
+  .depoimentos__slider {
+    padding-block: var(--space-2);
+    margin-block: calc(var(--space-2) * -1);
+  }
+
   .depoimento-card {
-    min-width: 85vw;
+    min-width: 100%;
+    padding: var(--space-6);
+    gap: var(--space-4);
+  }
+
+  .depoimento-card p {
+    font-size: var(--fs-md);
+    line-height: 1.55;
+  }
+
+  .depoimento-card__quote {
+    top: var(--space-5);
+    right: var(--space-5);
+  }
+
+  .depoimento-card__quote [data-lucide] {
+    width: 36px;
+    height: 36px;
   }
 
   .depoimentos__cta {
@@ -198,6 +220,14 @@
   .btn--convite .btn__arrow { width: 40px; height: 40px; }
 
   .slider-controls { gap: var(--space-3); }
+
+  .depoimento-card {
+    padding: var(--space-5);
+  }
+
+  .depoimento-card p {
+    font-size: var(--fs-base);
+  }
 
   .depoimentos__rating {
     flex-direction: column;
