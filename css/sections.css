@@ -833,9 +833,63 @@
   filter: blur(60px);
 }
 
+/* Resumo de avaliação */
+.depoimentos__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+
+.depoimentos__rating-stars {
+  display: flex;
+  gap: 2px;
+  color: var(--color-accent);
+}
+
+.depoimentos__rating-stars [data-lucide] {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.depoimentos__rating-text {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.depoimentos__rating-text strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.depoimentos__rating-text span {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
 .depoimentos__slider {
   overflow: hidden;
   position: relative;
+  padding-block: var(--space-3);
+  margin-block: calc(var(--space-3) * -1);
+  border-radius: var(--radius-xl);
+}
+
+.depoimentos__slider:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
 }
 
 .depoimentos__track {
@@ -845,6 +899,7 @@
 }
 
 .depoimento-card {
+  position: relative;
   min-width: calc(33.333% - var(--space-4));
   padding: var(--space-8);
   background: var(--color-white);
@@ -854,6 +909,38 @@
   flex-direction: column;
   gap: var(--space-5);
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.depoimento-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.depoimento-card:hover::after { transform: scaleX(1); }
+
+.depoimento-card__quote {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  color: var(--color-primary);
+  opacity: 0.09;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.depoimento-card__quote [data-lucide] {
+  width: 46px;
+  height: 46px;
+  stroke-width: 1.4;
 }
 
 .depoimento-card__stars {
@@ -889,7 +976,7 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   color: var(--color-white);
   display: flex;
   align-items: center;
@@ -898,6 +985,7 @@
   font-size: var(--fs-lg);
   font-weight: 500;
   flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(31, 58, 95, 0.18);
 }
 
 .depoimento-card__author strong {
@@ -909,6 +997,23 @@
 .depoimento-card__author span {
   font-size: var(--fs-xs);
   color: var(--color-text-muted);
+}
+
+/* CTA final da seção */
+.depoimentos__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-16);
+  text-align: center;
+}
+
+.depoimentos__cta p {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-style: italic;
+  color: var(--color-text);
 }
 
 /* ── CONTATO ─────────────────────────*/

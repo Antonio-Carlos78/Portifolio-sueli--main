@@ -197,10 +197,13 @@ document.querySelectorAll('.stat__number[data-target]').forEach(el => {
 });
 
 /* ── SLIDER DE DEPOIMENTOS ───────────*/
-const track     = document.getElementById('sliderTrack');
-const prevBtn   = document.getElementById('prevBtn');
-const nextBtn   = document.getElementById('nextBtn');
-const dotsWrap  = document.getElementById('sliderDots');
+const track        = document.getElementById('sliderTrack');
+const prevBtn      = document.getElementById('prevBtn');
+const nextBtn      = document.getElementById('nextBtn');
+const dotsWrap     = document.getElementById('sliderDots');
+const slider       = document.getElementById('slider');
+const sliderStatus = document.getElementById('sliderStatus');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (track) {
   const cards          = track.querySelectorAll('.depoimento-card');
@@ -208,7 +211,6 @@ if (track) {
   let autoPlayInterval = null;
   let isDragging       = false;
   let startX           = 0;
-  let scrollLeft       = 0;
 
   function getVisibleCount() {
     if (window.innerWidth <= 768) return 1;
@@ -227,9 +229,10 @@ if (track) {
     const count = getMaxIndex() + 1;
     for (let i = 0; i < count; i++) {
       const dot = document.createElement('button');
-      dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', `Depoimento ${i + 1}`);
-      dot.addEventListener('click', () => goTo(i));
+      dot.type = 'button';
+      dot.className = 'slider-dot' + (i === currentIndex ? ' active' : '');
+      dot.setAttribute('aria-label', `Ir para o depoimento ${i + 1}`);
+      dot.addEventListener('click', () => { goTo(i); resetAutoPlay(); });
       dotsWrap.appendChild(dot);
     }
   }
@@ -237,28 +240,46 @@ if (track) {
   function updateDots() {
     if (!dotsWrap) return;
     dotsWrap.querySelectorAll('.slider-dot').forEach((dot, i) => {
-      dot.classList.toggle('active', i === currentIndex);
+      const active = i === currentIndex;
+      dot.classList.toggle('active', active);
+      if (active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
     });
+  }
+
+  function updateStatus() {
+    if (!sliderStatus) return;
+    sliderStatus.textContent = `Depoimento ${currentIndex + 1} de ${getMaxIndex() + 1}`;
   }
 
   function goTo(index) {
     const max = getMaxIndex();
     currentIndex = Math.max(0, Math.min(index, max));
 
-    const cardWidth = cards[0].offsetWidth + parseInt(getComputedStyle(track).gap);
+    const gap = parseInt(getComputedStyle(track).gap, 10) || 0;
+    const cardWidth = cards[0].offsetWidth + gap;
     track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
 
     if (prevBtn) prevBtn.disabled = currentIndex === 0;
     if (nextBtn) nextBtn.disabled = currentIndex === max;
 
     updateDots();
+    updateStatus();
   }
 
   if (prevBtn) prevBtn.addEventListener('click', () => { goTo(currentIndex - 1); resetAutoPlay(); });
   if (nextBtn) nextBtn.addEventListener('click', () => { goTo(currentIndex + 1); resetAutoPlay(); });
 
   // Autoplay
+  function stopAutoPlay() {
+    clearInterval(autoPlayInterval);
+    autoPlayInterval = null;
+  }
+
   function startAutoPlay() {
+    if (reduceMotion.matches) return;
+    if (slider && (slider.matches(':hover') || slider.matches(':focus-within'))) return;
+    stopAutoPlay();
     autoPlayInterval = setInterval(() => {
       const max = getMaxIndex();
       goTo(currentIndex < max ? currentIndex + 1 : 0);
@@ -266,11 +287,28 @@ if (track) {
   }
 
   function resetAutoPlay() {
-    clearInterval(autoPlayInterval);
+    stopAutoPlay();
     startAutoPlay();
   }
 
-  // Touch/drag
+  // Pausa o autoplay quando o usuário interage
+  if (slider) {
+    slider.addEventListener('mouseenter', stopAutoPlay);
+    slider.addEventListener('mouseleave', startAutoPlay);
+    slider.addEventListener('focusin', stopAutoPlay);
+    slider.addEventListener('focusout', startAutoPlay);
+    slider.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(currentIndex - 1); resetAutoPlay(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(currentIndex + 1); resetAutoPlay(); }
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAutoPlay();
+    else startAutoPlay();
+  });
+
+  // Touch / swipe
   track.addEventListener('touchstart', e => {
     startX = e.touches[0].pageX;
     isDragging = true;
@@ -292,8 +330,9 @@ if (track) {
   startAutoPlay();
 
   window.addEventListener('resize', () => {
+    currentIndex = Math.min(currentIndex, getMaxIndex());
     buildDots();
-    goTo(Math.min(currentIndex, getMaxIndex()));
+    goTo(currentIndex);
   });
 }
 

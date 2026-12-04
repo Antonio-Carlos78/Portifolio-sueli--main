@@ -63,7 +63,6 @@ Troque pelo nome de qualquer fonte do Google Fonts e atualize o `<link>` no `ind
 | `(00) 00000-0000`              | Canal WhatsApp e footer     |
 | `5500000000000`                | Links do WhatsApp (wa.me)   |
 | `@seu_usuario`                 | Links do Instagram          |
-| `contato@email.com`            | Canal e-mail                |
 | `Rua ___, N — Cidade/UF`       | Canal localização           |
 | `Universidade Federal ___`     | Seção Sobre                 |
 
@@ -131,7 +130,6 @@ Após publicar em Vercel/Netlify, configure um domínio como `dranomesobrenome.c
 - [ ] Foto profissional adicionada
 - [ ] Número de WhatsApp correto
 - [ ] Usuário do Instagram correto
-- [ ] E-mail correto
 - [ ] Endereço do consultório atualizado
 - [ ] Horários de atendimento corretos
 - [ ] Formulário configurado (Formspree ou similar)

@@ -618,9 +618,6 @@ body:has(a:hover) .cursor-follower { width: 50px; height: 50px; border-color: va
 }
 .canal-card--instagram:hover { border-color: #fca5a5 !important; }
 
-.canal-card--email .canal-card__icon { background: var(--color-primary-pale); color: var(--color-primary); }
-.canal-card--email:hover { border-color: var(--color-primary-light) !important; }
-
 .canal-card--local .canal-card__icon { background: var(--color-sage-light); color: var(--color-sage); }
 
 /* ── FORM ────────────────────────────*/
@@ -800,8 +797,6 @@ body:has(a:hover) .cursor-follower { width: 50px; height: 50px; border-color: va
   border-color: transparent;
   color: white;
 }
-.social-btn--email:hover { background: var(--color-primary); border-color: var(--color-primary); color: white; }
-
 .social-btn [data-lucide] { width: 18px; height: 18px; }
 
 .sobre__card--main::before,
